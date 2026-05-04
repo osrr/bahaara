@@ -1,0 +1,90 @@
+import type { SelectOption } from "@/types";
+
+export const CERTIFICATES: SelectOption[] = [
+  { value: "BASIC_SAFETY_TRAINING", label: "Basic Safety Training (VI/1)" },
+  {
+    value: "SURVIVAL_CRAFT_RESCUE_BOATS",
+    label: "Survival Craft and Rescue Boats (VI/2-1)",
+  },
+  {
+    value: "FRC_FAST_RESCUE_BOATS",
+    label: "FRC / Proficiency in Fast Rescue Boats (VI/2-2)",
+  },
+  { value: "ADVANCED_FIRE_FIGHTING", label: "Advanced Fire Fighting (VI/3)" },
+  { value: "MEDICAL_FIRST_AID", label: "Medical First Aid (VI/4)" },
+  { value: "GOC_GMDSS", label: "GOC (GMDSS) (IV/2)" },
+  { value: "TANKER_FAMILIARIZATION", label: "Tanker Familiarization (V/1)" },
+  { value: "ADVANCED_OIL", label: "Advanced Oil (V/1)" },
+  { value: "ADVANCED_CHEMICAL", label: "Advanced Chemical (V/1)" },
+  { value: "ADVANCED_GAS", label: "Advanced Gas (V/1)" },
+  { value: "SHIP_SECURITY_OFFICER", label: "Ship Security Officer (VI/5)" },
+  { value: "SHIP_SAFETY_OFFICER", label: "Ship Safety Officer" },
+  { value: "MEDICAL_CARE", label: "Medical Care (VI/4)" },
+  {
+    value: "INERT_GAS_SYSTEM_OPERATIONS",
+    label: "Inert Gas System Operations",
+  },
+  { value: "CRUDE_OIL_WASHING", label: "Crude Oil Washing" },
+  {
+    value: "BRIDGE_TEAM_RESOURCE_MANAGEMENT",
+    label: "Bridge Team Resource Management (VII/2)",
+  },
+  { value: "SAFETY_MANAGEMENT_SYSTEM", label: "Safety Management System" },
+  { value: "PSSR", label: "PSSR" },
+  {
+    value: "ELECTRICAL_ELECTRONIC_CONTROL",
+    label: "Operation of Electrical and Electronic Control Equipment",
+  },
+  { value: "HAZMAT", label: "HAZMAT (B-V/c)" },
+  { value: "DESIGNATED_SECURITY_DUTIES", label: "Designated Security Duties" },
+  { value: "ECDIS", label: "ECDIS" },
+  { value: "ARPA_RADAR", label: "ARPA/Radar (A-II)" },
+  {
+    value: "MEDICAL_FITNESS_CERTIFICATE",
+    label: "Medical Fitness Certificate",
+  },
+  { value: "YELLOW_FEVER_VACCINATION", label: "Yellow Fever Vaccination" },
+  { value: "SHIP_HANDLING", label: "Ship Handling" },
+  {
+    value: "ENGINE_ROOM_RESOURCE_MANAGEMENT",
+    label: "Engine Room Resource Management",
+  },
+  {
+    value: "RORO_PASSENGER_SHIP_BASIC",
+    label: "Ro-Ro Passenger Ship Basic (V/2)",
+  },
+  { value: "GWP", label: "GWP (German Work Permit)" },
+  { value: "DRUG_ALCOHOL_TEST", label: "Drug Alcohol Test" },
+  { value: "CES_4_1_TEST", label: "CES 4.1 Test" },
+  {
+    value: "ENGINE_RT_FLEX_OPERATION",
+    label: "Engine RT-flex Operation Basic Course",
+  },
+  { value: "RORO_CRISIS_MANAGEMENT", label: "Ro-Ro Crisis Management" },
+  { value: "SHIP_SECURITY_AWARENESS", label: "Ship Security Awareness" },
+  { value: "ITSO", label: "ITSO (Initial Training Shipboard Operations)" },
+  { value: "SSBT", label: "Ship Simulator and Bridge Team Work (SSBT)" },
+  { value: "ENERGY_CONSERVATION", label: "Energy Conservation" },
+  {
+    value: "INCIDENT_INVESTIGATION_ANALYSIS",
+    label: "Incident Investigation & Analysis",
+  },
+  { value: "RISK_ASSESSMENT", label: "Risk Assessment" },
+  { value: "TANK_INSPECTION", label: "Tank Inspection" },
+  {
+    value: "LIQUID_CARGO_HANDLING_SIMULATOR",
+    label: "Liquid Cargo Handling Simulator (LICOS)",
+  },
+  {
+    value: "AUTOMATIC_EXTERNAL_DEFIBRILLATOR",
+    label: "Automatic External Defibrillator",
+  },
+  { value: "AMOS2", label: "AMOS2" },
+  { value: "VOCS", label: "Volatine Organic Compound (VOCs)" },
+  { value: "MAN_ELECTRONIC_ENGINE", label: "MAN Electronic M/E Engine" },
+  { value: "FREE_FALL_LIFEBOAT", label: "Free Fall Lifeboat" },
+  {
+    value: "BRIDGE_RESOURCE_MANAGEMENT",
+    label: "Bridge Resource Management (BRM)",
+  },
+];

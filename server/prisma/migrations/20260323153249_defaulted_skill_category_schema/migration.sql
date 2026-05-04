@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Skill" ALTER COLUMN "category" SET DEFAULT 'CERTIFICATION';

@@ -1,0 +1,349 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+
+// generator client {
+//   provider = "prisma-client"
+//   output   = "../src/generated/prisma"
+// }
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  role          Role      @default(SEEKER) 
+  hasProfile    Boolean   @default(false)
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  profile       Profile? 
+  company       CompanyProfile?
+
+  sentNotifications   Notification[] @relation("SentNotifications")
+  receivedNotifications Notification[] @relation("ReceivedNotifications")
+}
+
+enum Role {
+  SEEKER
+  EMPLOYER
+  ADMIN
+}
+
+model Notification {
+  id         String    @id     @default(uuid())
+  senderId   String  
+  recipientId String
+  message     String
+  link        String?
+  readAt      DateTime?
+  createdAt   DateTime @default(now())
+  type        NotificationEnum
+
+  sender      User    @relation("SentNotifications", fields: [senderId], references: [id])
+  recipient   User    @relation("ReceivedNotifications", fields: [recipientId], references: [id])
+
+  @@unique([senderId, recipientId, type])
+}
+
+enum NotificationEnum {
+  PROFILE_VIEW
+
+  APPLICATION_NEW 
+  APPLICATION_VIEW
+  APPLICATION_STATUS
+}
+
+////////////////////////////////////////////
+//            Profile                     //
+////////////////////////////////////////////
+
+model Profile {
+  id            String        @id @default(uuid())
+  userId        String        @unique
+  firstName     String
+  lastName      String
+  dob           DateTime 
+  nationality   String 
+  imageUrl      String?
+  description   String
+  
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user          User      @relation(fields: [userId], references: [id])
+
+  experience    Experience[]
+  education     Education[]
+  skills        ProfileSkill[]
+  languages     ProfileLanguage[]
+  certificates  Certificate[]
+
+  applications  JobApplication[]
+}
+
+model MaritimeDocument {
+  id                  String @id @default(uuid())
+  profileId           String 
+  // profile Profile @relation(fields: [profileId], references: [id])
+
+  type                DocType @default(PASSPORT) 
+  documentNumber      String  @unique
+
+  issueDate           DateTime
+  expiryDate          DateTime
+
+  issuingCountry      String
+  issuingAuthority    String?
+
+  documentUrl         String?
+  isVerified          Boolean   @default(false)
+
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+enum DocType {
+  PASSPORT
+  SEAMANS_BOOK
+  SID
+}
+
+model Experience {
+  id            String @id @default(uuid())
+  profileId     String
+  shipId        String?
+  company       String
+  jobRole       String
+  startDate     DateTime
+  endDate       DateTime?
+  description   String?
+
+  profile       Profile @relation(fields: [profileId], references: [id])
+  ship          Ship?    @relation(fields: [shipId], references: [id])
+}
+
+model Education {
+  id          String @id @default(uuid())
+  profileId   String
+  institution String
+  degree      String
+  startDate   DateTime?
+  endDate     DateTime?
+
+  profile     Profile @relation(fields: [profileId], references: [id])
+}
+
+// enum SkillCategory {
+//   CERTIFICATION
+//   TECHNICAL
+//   SOFTWARE
+//   SAFETY
+// }
+
+model Skill {
+  id            String @id @default(uuid())
+  name          String @unique
+
+  profiles      ProfileSkill[]
+}
+
+model ProfileSkill {
+  profileId     String
+  skillId       String
+  level         SkillLevel
+
+  profile       Profile @relation(fields: [profileId], references: [id])
+  skill         Skill @relation(fields: [skillId], references: [id])
+
+  @@id([profileId, skillId])
+}
+
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+model Language {
+  id        String @id @default(uuid())
+  name      String @unique
+
+  profiles  ProfileLanguage[]
+}
+
+model ProfileLanguage {
+  profileId     String
+  languageId    String
+  level         LanguageLevel
+
+  profile       Profile @relation(fields: [profileId], references: [id])
+  language      Language @relation(fields: [languageId], references: [id])
+
+  @@id([profileId, languageId])
+}
+
+enum LanguageLevel {
+  BASIC
+  CONVERSATIONAL
+  PROFESSIONAL
+  NATIVE
+}
+
+model Certificate {
+  id                String @id @default(uuid())
+  profileId         String
+
+  name              String
+  certificateNumber String? @unique
+  issuedBy          String?
+
+  issuedAt          DateTime?
+  issuingCountry    String?
+  expiresAt         DateTime?
+
+  documentUrl       String?
+  isVerified        Boolean @default(false)
+
+  profile           Profile @relation(fields: [profileId], references: [id])
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now()) @updatedAt
+}
+
+////////////////////////////////////////////
+//                Profile                 //
+////////////////////////////////////////////
+
+model CompanyProfile {
+  id            String  @id       @default(uuid())
+  userId        String  @unique
+  name          String  @unique
+
+  logoUrl       String?
+  imo           String? @unique
+  email         String? 
+  phone         String?
+  website       String?
+  countryCode   String?
+  description   String?
+  address       String?
+  status        CompanyStatus?    @default(INACTIVE)
+  year          Int?
+
+  jobs          Job[]
+  applications  JobApplication[]
+  user          User      @relation(fields: [userId], references: [id])
+
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime?  @updatedAt
+}
+
+enum CompanyStatus {
+    ACTIVE
+    INACTIVE
+    MERGED
+}
+
+// model CompanyJobs {
+//   companyId   String 
+//   jobId       String @unique
+
+//   @@id([companyId, jobId])
+// }
+
+model Job {
+  id          String @id @default(uuid())
+  companyId   String
+  shipId      String?
+
+  position    String
+  doj         DateTime?
+  contract_duration Int?
+  salary      Int?
+  salaryCurrency String?
+  description String?
+  trad_area   String?
+  req_citizenship String?
+  status      JobStatus @default(OPEN)
+
+  company     CompanyProfile  @relation(fields: [companyId], references: [id])
+  ship        Ship?            @relation(fields: [shipId], references: [id])
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime?  @updatedAt
+
+  applications  JobApplication[]
+}
+
+enum JobStatus {
+    OPEN
+    CLOSED
+}
+
+model JobApplication {
+  id          String    @id    @default(uuid())
+  companyId   String
+  jobId       String
+  profileId   String
+
+  status      ApplicationStatus @default(PENDING)
+  coverLetter String?
+  appliedAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  company     CompanyProfile    @relation(fields: [companyId], references: [id])
+  job         Job               @relation(fields: [jobId], references: [id])
+  profile     Profile           @relation(fields: [profileId], references: [id])
+
+  @@unique([jobId, profileId])
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWING
+  INTERVIEWING
+  OFFERED
+  REJECTED
+  WITHDRAWN
+}
+
+model Ship {
+  id          String  @id @default(uuid())
+  imo         String? @unique
+  name        String
+  type        String?
+  flag        String?
+  year        DateTime? 
+  tonnage     String? 
+  engineId    Int?
+  e_type      EngineType? @relation(fields: [engineId], references: [id])
+  e_pow       String?
+  
+  experiences Experience[]
+  jobs        Job[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime?  @updatedAt
+}
+
+model EngineType {
+  id      Int     @id     @default(autoincrement())
+  name    String
+
+  ship    Ship[]
+}

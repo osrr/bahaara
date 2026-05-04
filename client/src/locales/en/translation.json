@@ -1,0 +1,61 @@
+{
+  "welcome_to_react": "Hello this is react and i18n",
+  "common": {
+    "title": "Bahaara"
+  },
+  "routes": {
+    "home": {
+      "sub_title": "Your maritime job starts here",
+      "help": "Create an account or sign in to see your personalized job recommendations",
+      "cta": "Sign up"
+    }
+  },
+  "nav": {
+    "links": {
+      "home": "Home",
+      "companies": "Companies Hiring",
+      "jobs": "Jobs"
+    },
+    "lang": {
+      "header": "Locale",
+      "desc": "Switch display language"
+    },
+    "user_menu": {
+      "label": "User Actions",
+      "profile": "Go to profile",
+      "sign_out": "Sign out"
+    }
+  },
+  "auth": {
+    "header": "Welcome to Bahaara",
+    "desc": "Start your experience by signing in or signing up",
+    "tabs": {
+      "sign_in": "Sign In",
+      "sign_up": "Create an account"
+    },
+    "form": {
+      "email": {
+        "field": "Email",
+        "placeholder": "Enter Email"
+      },
+      "password": {
+        "field": "Password",
+        "placeholder": "Enter Password"
+      },
+      "confirm_password": {
+        "field": "Confirm Password",
+        "placeholder": "Confirm Password"
+      },
+      "as_employer": {
+        "field": "Sign up as Employer",
+        "desc": "By ticking this checkbox, your account will be a company/employer account you cannot change this later"
+      },
+      "terms_consent": {
+        "field": "I accept the terms and conditions",
+        "desc": "By clicking this checkbox, you agree to the terms and conditions"
+      },
+      "sign_in_cta": "Sign in",
+      "sign_up_cta": "Create account"
+    }
+  }
+}

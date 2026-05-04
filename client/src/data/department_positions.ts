@@ -1,0 +1,67 @@
+import { groupBy } from "@/lib/utils";
+import type { SelectOption } from "@/types";
+
+export const POSITIONS: SelectOption[] = [
+  { value: "MASTER", label: "Master", category: "deck" },
+  { value: "CHIEF_OFFICER", label: "Chief Officer", category: "deck" },
+  { value: "SECOND_OFFICER", label: "Second Officer", category: "deck" },
+  { value: "THIRD_OFFICER", label: "Third Officer", category: "deck" },
+  { value: "FOURTH_OFFICER", label: "Fourth Officer", category: "deck" },
+  { value: "TRAINEE_OFFICER", label: "Trainee Officer", category: "deck" },
+  { value: "BOSUN", label: "Bosun", category: "deck" },
+  { value: "ABLE_SEAMAN", label: "Able Seaman", category: "deck" },
+  { value: "ORDINARY_SEAMAN", label: "Ordinary Seaman", category: "deck" },
+  { value: "CARPENTER", label: "Carpenter", category: "deck" },
+  { value: "SAND_BLASTER", label: "Sand Blaster", category: "deck" },
+  { value: "DECK_CADET", label: "Deck Cadet", category: "deck" },
+  { value: "DECK_HAND", label: "Deck Hand", category: "deck" },
+
+  { value: "CHIEF_ENGINEER", label: "Chief Engineer", category: "engine" },
+  { value: "SECOND_ENGINEER", label: "Second Engineer", category: "engine" },
+  { value: "THIRD_ENGINEER", label: "Third Engineer", category: "engine" },
+  { value: "FOURTH_ENGINEER", label: "Fourth Engineer", category: "engine" },
+  { value: "TRAINEE_ENGINEER", label: "Trainee Engineer", category: "engine" },
+  {
+    value: "ELECTRICAL_ENGINEER",
+    label: "Electrical Engineer",
+    category: "engine",
+  },
+  { value: "GAS_ENGINEER", label: "Gas Engineer", category: "engine" },
+  { value: "REEF_ENGINEER", label: "Reef Engineer", category: "engine" },
+  { value: "TECHNICIAN", label: "Technician", category: "engine" },
+  { value: "ELECTRICIAN", label: "Electrician", category: "engine" },
+  {
+    value: "TRAINEE_ELECTRICIAN",
+    label: "Trainee Electrician",
+    category: "engine",
+  },
+  { value: "PUMPMAN", label: "Pumpman", category: "engine" },
+  { value: "FITTER", label: "Fitter", category: "engine" },
+  { value: "MOTORMAN_OILER", label: "Motorman/Oiler", category: "engine" },
+  {
+    value: "MOTORMAN_GRADE2_WIPER",
+    label: "Motorman Grade 2/Wiper",
+    category: "engine",
+  },
+  { value: "WELDER", label: "Welder", category: "engine" },
+  {
+    value: "ELECTRONIC_OFFICER",
+    label: "Electronic Officer",
+    category: "engine",
+  },
+  { value: "SUPERINTENDENT", label: "Superintendent", category: "engine" },
+  { value: "ENGINE_CADET", label: "Engine Cadet", category: "engine" },
+  { value: "ELECTRICAL_CADET", label: "Electrical Cadet", category: "engine" },
+
+  {
+    value: "CHIEF_STEWARD",
+    label: "Chief Steward (-ess)",
+    category: "catering",
+  },
+  { value: "STEWARD", label: "Steward (-ess)", category: "catering" },
+  { value: "CHIEF_COOK", label: "Chief Cook", category: "catering" },
+  { value: "COOK", label: "Cook", category: "catering" },
+  { value: "BARTENDER", label: "Bartender", category: "catering" },
+  { value: "WAITER", label: "Waiter (-ress)", category: "catering" },
+  { value: "MESS_MAID_BOY", label: "Mess Maid/Boy", category: "catering" },
+];

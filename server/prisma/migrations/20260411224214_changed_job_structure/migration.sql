@@ -1,0 +1,16 @@
+-- DropForeignKey
+ALTER TABLE "Job" DROP CONSTRAINT "Job_shipId_fkey";
+
+-- AlterTable
+ALTER TABLE "Job" ADD COLUMN     "salaryCurrency" TEXT,
+ALTER COLUMN "shipId" DROP NOT NULL,
+ALTER COLUMN "description" DROP NOT NULL,
+ALTER COLUMN "doj" DROP NOT NULL,
+ALTER COLUMN "contract_duration" DROP NOT NULL,
+ALTER COLUMN "salary" DROP NOT NULL,
+ALTER COLUMN "trad_area" DROP NOT NULL,
+ALTER COLUMN "req_citizenship" DROP NOT NULL,
+ALTER COLUMN "status" SET DEFAULT 'OPEN';
+
+-- AddForeignKey
+ALTER TABLE "Job" ADD CONSTRAINT "Job_shipId_fkey" FOREIGN KEY ("shipId") REFERENCES "Ship"("id") ON DELETE SET NULL ON UPDATE CASCADE;
