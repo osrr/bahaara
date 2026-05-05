@@ -1,6 +1,7 @@
 import express from "express";
 
 // routes
+import statusRouter from "../modules/status/status.ts";
 import authRouter from "../modules/auth/auth.ts";
 import notificationRouter from "../modules/notifications/notification.ts";
 import storageRouter from "../modules/storage/storage.ts";
@@ -14,6 +15,8 @@ import langRouter from "../modules/profile/langs/lang.ts";
 import shipsRouter from "../modules/ships/ships.ts";
 
 const router = express.Router();
+
+router.use("/status", statusRouter);
 
 router.use("/auth", authRouter);
 router.use("/notifications", notificationRouter);

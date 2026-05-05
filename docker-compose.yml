@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./server
+    container_name: bahaara-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    env_file:
+      - ./server/.env
+    restart: always
+
+  frontend:
+    build: ./client
+    container_name: bahaara-client
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/src
+      - /src/node_modules
+    env_file:
+      - ./client/.env
+    depends_on:
+      - backend
