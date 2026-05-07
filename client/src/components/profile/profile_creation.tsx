@@ -14,6 +14,7 @@ import { COUNTRY_OPTIONS } from "@/constants";
 import RenderField from "../inputs/render_field";
 import { cn } from "@/lib/utils";
 import { useCreateProfile } from "@/hooks/use_profile";
+import OnlyNewSeekers from "@/Routes/new_user_route";
 
 const fieldConfig: Record<keyof ProfileFormData, FieldConfig | null> = {
   firstName: {
@@ -41,7 +42,6 @@ const fieldConfig: Record<keyof ProfileFormData, FieldConfig | null> = {
 };
 
 const ProfileCreator = () => {
-  const params = useParams();
   const navigate = useNavigate();
   const { mutate: create, isPending } = useCreateProfile();
   const [imageUrl, setImageUrl] = useState<string | null | undefined>(
@@ -63,9 +63,10 @@ const ProfileCreator = () => {
     create(
       { ...data, imageUrl },
       {
-        onSuccess: () => {
+        onSuccess: (profile) => {
           toast.success("Created profile");
-          navigate(`/profile/${params.profileId}`);
+          console.log(profile);
+          navigate(`/profile/${profile.id}`);
         },
         onError: () => {
           toast.error("Failed to create profile");
@@ -75,39 +76,41 @@ const ProfileCreator = () => {
   };
 
   return (
-    <div className="container mx-auto max-w-3xl py-6">
-      <h1 className="text-2xl font-semibold text-primary">
-        Create your profile
-      </h1>
-      <p className="text-sm text-primary/60 mt-2">
-        Fill out the form to create your profile
-      </p>
-      <AvatarInput onImageSaved={setImageUrl} imageUrl={""} />
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5"
-      >
-        {(Object.keys(ProfileSchema.shape) as (keyof ProfileFormData)[])
-          .filter((field) => fieldConfig[field] !== null)
-          .map((field) => (
-            <RenderField
-              key={field}
-              fieldKey={field}
-              control={control}
-              config={fieldConfig[field]!}
-              parentClass={cn(
-                field === "description"
-                  ? "col-span-full"
-                  : "col-span-full md:col-span-1",
-              )}
-              textareaClass="h-[215px]"
-            />
-          ))}
-        <Button className="col-start-2" disabled={isPending}>
-          Save
-        </Button>
-      </form>
-    </div>
+    <OnlyNewSeekers>
+      <div className="container mx-auto max-w-3xl py-6">
+        <h1 className="text-2xl font-semibold text-primary">
+          Create your profile
+        </h1>
+        <p className="text-sm text-primary/60 mt-2">
+          Fill out the form to create your profile
+        </p>
+        <AvatarInput onImageSaved={setImageUrl} imageUrl={""} />
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5"
+        >
+          {(Object.keys(ProfileSchema.shape) as (keyof ProfileFormData)[])
+            .filter((field) => fieldConfig[field] !== null)
+            .map((field) => (
+              <RenderField
+                key={field}
+                fieldKey={field}
+                control={control}
+                config={fieldConfig[field]!}
+                parentClass={cn(
+                  field === "description"
+                    ? "col-span-full"
+                    : "col-span-full md:col-span-1",
+                )}
+                textareaClass="h-[215px]"
+              />
+            ))}
+          <Button className="col-start-2" disabled={isPending}>
+            Save
+          </Button>
+        </form>
+      </div>
+    </OnlyNewSeekers>
   );
 };
 

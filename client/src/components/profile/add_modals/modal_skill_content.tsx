@@ -9,7 +9,7 @@ import {
 } from "@/hooks/profile/use_profile_skills";
 import RenderField from "@/components/inputs/render_field";
 import { Button } from "@/components/ui/button";
-import { dispatchEscapeKey } from "@/lib/utils";
+import { dispatchEscapeKey, getSkillLabel } from "@/lib/utils";
 import { useContext } from "react";
 import { DialogContainerContext } from "../profile_section";
 
@@ -46,7 +46,10 @@ const ModalSkillContent = ({ formId, profileId }: ModalSkillContentProps) => {
   const skills = data?.data;
 
   if (isLoading || !skills) return <h1>loading...</h1>;
-  const skillsOptions = skills.map((s) => ({ value: s.name, label: s.name }));
+  const skillsOptions = skills.map((s) => ({
+    value: s.name,
+    label: getSkillLabel(s.name),
+  }));
   const fieldConfig: Record<keyof SkillFormData, FieldConfig> = {
     skillName: {
       label: "Name",

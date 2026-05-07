@@ -94,7 +94,7 @@ const UserMenu = ({ userId }: UserMenuProps) => {
               {
                 onSuccess: () => {
                   queryClient.clear();
-                  navigate(0);
+                  navigate("/", { replace: true });
                 },
               },
             );

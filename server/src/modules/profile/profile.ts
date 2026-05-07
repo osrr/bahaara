@@ -13,7 +13,7 @@ import { experiencesController } from "./experience/experience_controller.ts";
 
 const router = express.Router();
 
-router.post("/", profileController.create);
+router.post("/", requireAuth, profileController.create);
 
 // router.get("/:userId", getUserProfileController);
 

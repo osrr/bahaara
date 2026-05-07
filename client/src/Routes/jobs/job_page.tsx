@@ -267,10 +267,12 @@ const JobPage = () => {
       {/* Apply */}
       {canApply ? (
         me?.user ? (
-          <JobApplicationModal
-            job={context.job}
-            hasApplied={context.hasApplied}
-          />
+          context.job.status !== "CLOSED" && (
+            <JobApplicationModal
+              job={context.job}
+              hasApplied={context.hasApplied}
+            />
+          )
         ) : (
           <AuthModal variant="inline" />
         )

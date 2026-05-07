@@ -41,22 +41,13 @@ export const profileController = {
   }),
 
   create: asyncHandler(async (req: Req, res: Res) => {
-    const {
-      firstName,
-      lastName,
-      userId,
-      dob,
-      nationality,
-      imageUrl,
-      description,
-    } = req.body;
+    const { firstName, lastName, dob, nationality, imageUrl, description } =
+      req.body;
+    const user = req.user;
 
-    if (!userId) {
-      return res.status(400).json({ message: "User ID is required" });
-    }
+    if (!user) throw new RequestError("User required", 400);
 
     const profile = {
-      userId,
       firstName,
       lastName,
       dob,
@@ -65,9 +56,12 @@ export const profileController = {
       description,
     };
 
-    const newProfile = await profileServices.create(profile as Profile);
+    const newProfile = await profileServices.create(
+      profile as Profile,
+      user.userId,
+    );
 
-    return res.status(201).json({ newProfile });
+    return res.status(201).json(newProfile);
   }),
 
   update: asyncHandler(async (req: Req, res: Res) => {

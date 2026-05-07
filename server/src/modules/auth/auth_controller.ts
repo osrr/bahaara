@@ -45,7 +45,7 @@ export const registerController = async (
     if (extraUser.role === "SEEKER") {
       targetUrl = "/profile/create";
     } else if (extraUser.role === "EMPLOYER") {
-      targetUrl = "/company/create";
+      targetUrl = "/companies/create";
     } else {
       targetUrl = 0;
     }
@@ -101,7 +101,7 @@ export const loginController = async (
       if (extraUser.role === "SEEKER") {
         targetUrl = "/profile/create";
       } else if (extraUser.role === "EMPLOYER") {
-        targetUrl = "/company/create";
+        targetUrl = "/companies/create";
       }
     } else {
       targetUrl = 0;

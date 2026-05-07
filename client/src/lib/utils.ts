@@ -88,6 +88,13 @@ export const getTradingAreaLabel = (value: string) =>
 export const getEngineTypeLabel = (value: string) =>
   getLabel(value, ENGINE_TYPES);
 
+export const getSkillLabel = (value: string) => {
+  return value
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+};
+
 export const positionGroups = Object.entries(
   groupBy(POSITIONS, "category"),
 ).map(([category, options]) => ({

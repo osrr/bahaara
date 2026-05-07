@@ -60,14 +60,14 @@ export const profileServices = {
     return response;
   },
 
-  create: async (data: Profile) => {
-    const existingProfile = await profileModel.findByUserId(data.userId);
+  create: async (data: Profile, userId: string) => {
+    const existingProfile = await profileModel.findByUserId(userId);
 
     if (existingProfile) throw new RequestError("Profile already exists", 409);
 
-    const newProfile = await profileModel.create(data);
+    const newProfile = await profileModel.create({ ...data, userId });
 
-    await updateUser(data.userId, {
+    await updateUser(userId, {
       hasProfile: true,
     });
 

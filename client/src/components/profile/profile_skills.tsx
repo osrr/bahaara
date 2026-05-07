@@ -2,17 +2,6 @@ import ModalSkillContent from "./add_modals/modal_skill_content";
 import type { Profile } from "../../types";
 import ProfileSkillItem from "./components/profile_skill_item";
 import { useProfileSkills } from "@/hooks/profile/use_profile_skills";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "../ui/dialog";
-import { Plus } from "lucide-react";
-import { Button } from "../ui/button";
 import ProfileSection from "./profile_section";
 
 interface ProfileSkillsProps {

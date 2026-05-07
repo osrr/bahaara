@@ -26,7 +26,7 @@ const CompanySchema = z.object({
   website: z.string().optional(),
   countryCode: z.string().optional(),
   address: z.string().optional(),
-  status: z.string().optional(),
+  // status: z.string().optional(),
   description: z.string().optional(),
 });
 type CompanyFormData = z.infer<typeof CompanySchema>;
@@ -67,16 +67,16 @@ const fieldConfig: Record<keyof CompanyFormData, FieldConfig> = {
     options: COUNTRY_OPTIONS,
   },
   address: { label: "Address", type: "input" },
-  status: {
-    label: "Status",
-    type: "select",
-    options: [
-      { value: "ACTIVE", label: "Active" },
-      { value: "INACTIVE", label: "Inactive" },
-      { value: "MERGED", label: "Merged" },
-    ],
-    placeholder: "...Active",
-  },
+  // status: {
+  //   label: "Status",
+  //   type: "select",
+  //   options: [
+  //     { value: "ACTIVE", label: "Active" },
+  //     { value: "INACTIVE", label: "Inactive" },
+  //     { value: "MERGED", label: "Merged" },
+  //   ],
+  //   placeholder: "...Active",
+  // },
   description: { label: "Description", type: "textarea", colSpan: 2 },
 };
 
@@ -109,7 +109,7 @@ const CreateCompany = () => {
       website: "",
       countryCode: "",
       address: "",
-      status: "",
+      // status: "",
       description: "",
     },
   });
@@ -138,7 +138,7 @@ const CreateCompany = () => {
   };
 
   return (
-    <div className="container mx-auto min-h-screen my-5 h-screen">
+    <div className="container mx-auto max-w-3xl min-h-screen my-5 h-screen">
       <h1 className="text-primary font-semibold text-center my-5 text-xl">
         Complete your company profile
       </h1>

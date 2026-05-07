@@ -82,7 +82,10 @@ export const router = createBrowserRouter([
       {
         path: "profile",
         children: [
-          { path: "create", Component: ProfileCreator },
+          {
+            path: "create",
+            Component: ProfileCreator,
+          },
           {
             path: ":profileId",
             loader: async ({ params }) =>

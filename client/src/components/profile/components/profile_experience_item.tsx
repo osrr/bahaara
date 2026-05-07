@@ -1,8 +1,10 @@
 import type { Experience } from "../../../types";
 import {
   formatDate,
+  getEngineTypeLabel,
   getFullMonthsBetween,
   getPositionLabel,
+  getVesselTypeLabel,
 } from "@/lib/utils";
 import {
   Accordion,
@@ -77,12 +79,18 @@ const ProfileExperienceItem = ({
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {[
                 { label: "Vessel name", value: exp.ship?.name ?? "—" },
-                { label: "Vessel type", value: exp.ship?.type ?? "—" },
+                {
+                  label: "Vessel type",
+                  value: getVesselTypeLabel(exp.ship?.type) ?? "—",
+                },
                 {
                   label: "Tonnage",
-                  value: exp.ship?.tonnage ? `${exp.ship.tonnage} GT` : "—",
+                  value: exp.ship?.tonnage ? `${exp.ship?.tonnage} GT` : "—",
                 },
-                { label: "Engine type", value: exp.ship?.e_type?.name ?? "—" },
+                {
+                  label: "Engine type",
+                  value: getEngineTypeLabel(exp.ship?.e_type) ?? "—",
+                },
                 {
                   label: "Engine power",
                   value: exp.ship?.e_pow ? `${exp.ship.e_pow} kW` : "—",

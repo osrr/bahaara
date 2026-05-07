@@ -13,10 +13,12 @@ import { dispatchEscapeKey } from "@/lib/utils";
 import { useContext, useRef, useState } from "react";
 import { DialogContainerContext } from "../profile_section";
 import DocumentInput from "@/components/inputs/document_input";
+import { COUNTRY_OPTIONS } from "@/constants";
 
 const CertSchema = z.object({
   name: z.string(),
   certificateNumber: z.string(),
+  issuingCountry: z.string().optional(),
   issuedBy: z.string().optional(),
   issuedAt: z.coerce
     .date()
@@ -37,6 +39,11 @@ const fieldConfig: Record<keyof CertFormData, FieldConfig | null> = {
   certificateNumber: {
     label: "Certificate Number",
     type: "input",
+  },
+  issuingCountry: {
+    label: "Issuing Country",
+    type: "select",
+    options: COUNTRY_OPTIONS,
   },
   issuedBy: {
     label: "Issued By",

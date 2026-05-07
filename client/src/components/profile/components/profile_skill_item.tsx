@@ -1,7 +1,6 @@
-import { FiX } from "react-icons/fi";
-import { cn } from "../../../lib/utils";
 import type { ProfileSkill } from "../../../types";
 import { useDeleteProfileSkill } from "@/hooks/profile/use_profile_skills";
+import { getSkillLabel } from "@/lib/utils";
 import { X } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -15,24 +14,11 @@ const ProfileSkillItem = ({ skill, isOwner }: ProfileSkillItemProps) => {
     skill.profileId,
   );
 
-  const handleDelete = () => {
-    deleteSkill(
-      {},
-      {
-        onSuccess: () => {
-          toast.success("Deleted skill");
-        },
-
-        onError: () => {
-          toast.error("Failed to delete skill");
-        },
-      },
-    );
-  };
-
   return (
     <div className="inline-flex items-center gap-2 bg-muted border border-border rounded-lg px-3 py-1.5">
-      <span className="text-sm font-medium">{skill.skill.name}</span>
+      <span className="text-sm font-medium">
+        {getSkillLabel(skill.skill.name!)}
+      </span>
       <span className="text-xs text-muted-foreground capitalize">
         {skill.level.toLowerCase()}
       </span>

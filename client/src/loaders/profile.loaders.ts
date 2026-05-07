@@ -1,3 +1,4 @@
+import { fetchMe } from "@/api/auth.api";
 import {
   fetchProfileApplications,
   fetchProfileContext,

@@ -14,6 +14,9 @@ export const experiencesServices = {
 
     const { data, total } = await experiencesModel.findMany({
       where: { profileId },
+      include: {
+        ship: true,
+      },
     });
 
     const isOwner = profile.userId === user?.userId;
