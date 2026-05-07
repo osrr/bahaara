@@ -13,6 +13,7 @@ router.get("/search", shipController.searchByNameOrIMO);
 router.get("/:id", shipController.getById);
 
 router.put("/:id", requireAuth, shipController.update);
+router.put("/:id/claim", requireAuth, shipController.claim);
 
 router.delete("/:id", requireAuth, shipController.delete);
 

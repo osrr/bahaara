@@ -25,9 +25,16 @@ export const shipModel = {
     return { data, total };
   },
 
-  findUnique: async ({ where }: { where: Prisma.ShipWhereUniqueInput }) => {
+  findUnique: async ({
+    where,
+    include,
+  }: {
+    where: Prisma.ShipWhereUniqueInput;
+    include?: Prisma.ShipInclude;
+  }) => {
     return prisma.ship.findUnique({
       where,
+      ...(include && { include }),
     });
   },
 

@@ -86,7 +86,7 @@ const RenderField = ({
         >
           <div className="flex items-center gap-2">
             <FieldLabel htmlFor={fieldKey}>{config.label}</FieldLabel>
-            {config.description && (
+            {config.hint && (
               <HybridTooltipProvider>
                 <HybridTooltip>
                   <HybridTooltipTrigger>
@@ -96,7 +96,7 @@ const RenderField = ({
                     />
                   </HybridTooltipTrigger>
                   <HybridTooltipContent className="bg-background">
-                    <FieldDescription>{config.description}</FieldDescription>
+                    <p>{config.hint}</p>
                   </HybridTooltipContent>
                 </HybridTooltip>
               </HybridTooltipProvider>
@@ -666,6 +666,10 @@ const RenderField = ({
               placeholder={config.placeholder}
               className={cn(inputClass)}
             />
+          )}
+
+          {config.description && (
+            <FieldDescription>{config.description}</FieldDescription>
           )}
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
         </Field>

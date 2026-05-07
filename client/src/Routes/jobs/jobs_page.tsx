@@ -28,7 +28,7 @@ const fieldConfig: Record<keyof filtersFormData, FieldConfig> = {
     label: "Duration",
     type: "multiselect",
     placeholder: "Select a duration",
-    description: "Duration by months",
+    hint: "Duration by months",
     options: [
       { value: "0/3", label: "0 - 3" },
       { value: "3/6", label: "4 - 6" },

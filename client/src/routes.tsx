@@ -42,6 +42,9 @@ import MainLayout from "./Routes/main_layout";
 import TestPage from "./Routes/test_page";
 import ProfileCreator from "./components/profile/profile_creation";
 import JobApplications from "./Routes/jobs/applications";
+import ShipCreatePage from "./Routes/ships/ship_create_page";
+import ShipUpdatePage from "./Routes/ships/ship_update_page";
+import { editShipLoader } from "./loaders/ships.loaders";
 
 export const router = createBrowserRouter([
   {
@@ -60,7 +63,18 @@ export const router = createBrowserRouter([
         path: "vessels",
         children: [
           { index: true, Component: ShipsPage },
-          { path: ":id", Component: ShipPage },
+          {
+            path: ":id",
+            children: [
+              { index: true, Component: ShipPage },
+              {
+                path: "edit",
+                Component: ShipUpdatePage,
+                loader: async ({ params }) => editShipLoader(params.id!),
+              },
+            ],
+          },
+          { path: "create", Component: ShipCreatePage },
         ],
       },
 

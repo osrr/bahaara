@@ -42,7 +42,7 @@ const fieldConfig: Record<keyof JobFormData, FieldConfig | null> = {
   contract_duration: {
     label: "Contract Duration",
     type: "input",
-    description: "Contract duration is specified by month",
+    hint: "Contract duration is specified by month",
     placeholder: "e.g. 3",
   },
   trad_area: {
@@ -53,7 +53,7 @@ const fieldConfig: Record<keyof JobFormData, FieldConfig | null> = {
   },
   salary: {
     label: "Salary",
-    description: "Salary is specified per month",
+    hint: "Salary is specified per month",
     type: "combo",
     placeholder: "e.g. 300EUR/day",
     inputType: "number",
@@ -156,7 +156,10 @@ const CreateJob = () => {
               />
             ))}
           {/* Ship lookup */}
-          <ShipLookup onShipSelected={(id) => setShipId(id)} />
+          <ShipLookup
+            ownerId={params.companyId!}
+            onShipSelected={(id) => setShipId(id)}
+          />
           <Button
             disabled={isPending || !shipId}
             className="col-start-1 w-full md:col-start-2 md:w-[80%] ml-auto"

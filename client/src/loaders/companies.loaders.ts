@@ -5,7 +5,7 @@ import { redirect } from "react-router";
 export const companiesLoader = async () => {
   return await queryClient.ensureQueryData({
     queryKey: ["companies"],
-    queryFn: fetchCompanies,
+    queryFn: () => fetchCompanies(1, {}),
   });
 };
 

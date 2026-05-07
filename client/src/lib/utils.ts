@@ -7,6 +7,7 @@ import type { SelectOption } from "@/types";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { getName } from "country-list";
+import { ENGINE_TYPES } from "@/data/engine_types";
 
 export const dispatchEscapeKey = (target = document) => {
   const escEvent = new KeyboardEvent("keydown", {
@@ -84,6 +85,8 @@ export const getCertificateLabel = (value: string) =>
   getLabel(value, CERTIFICATES);
 export const getTradingAreaLabel = (value: string) =>
   getLabel(value, TRADING_AREAS);
+export const getEngineTypeLabel = (value: string) =>
+  getLabel(value, ENGINE_TYPES);
 
 export const positionGroups = Object.entries(
   groupBy(POSITIONS, "category"),

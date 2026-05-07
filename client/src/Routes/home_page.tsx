@@ -18,6 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useMe } from "@/hooks/use_auth";
 import { useProfiles } from "@/hooks/use_profile";
 import AuthModal from "@/components/auth/auth_modal";
+import { useShips } from "@/hooks/use_ships";
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -32,6 +33,7 @@ const HomePage = () => {
     1,
     {},
   );
+  const { data: ships } = useShips(1, {});
   // const profiles = profilesContext?.data;
   // const { user } = useAuth();
   const { data: me } = useMe();
@@ -43,6 +45,7 @@ const HomePage = () => {
     (c) => c.status === "ACTIVE",
   ).length;
   const foundProfiles = profilesContext?.meta?.total;
+  const totalShips = ships?.meta.total;
 
   return (
     <div className="min-h-screen bg-background">
@@ -85,14 +88,14 @@ const HomePage = () => {
         <div className="container mx-auto max-w-4xl px-4 py-8">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { icon: Briefcase, label: "Open jobs", value: openJobs },
+              { icon: Briefcase, label: "Open jobs", value: openJobs ?? "-" },
               {
                 icon: Building2,
                 label: "Active companies",
-                value: activeCompanies,
+                value: activeCompanies ?? "-",
               },
-              { icon: Users, label: "Seafarers", value: foundProfiles },
-              { icon: Ship, label: "Vessels", value: "—" },
+              { icon: Users, label: "Seafarers", value: foundProfiles ?? "-" },
+              { icon: Ship, label: "Vessels", value: totalShips ?? "-" },
             ].map(({ icon: Icon, label, value }) => (
               <div
                 key={label}

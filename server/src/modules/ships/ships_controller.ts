@@ -4,12 +4,18 @@ import { shipServices } from "./ships_services.ts";
 import { RequestError } from "@/shared/utils/error_handler.ts";
 import { asyncHandler } from "@/shared/utils/async_handler.ts";
 import type { Req, Res } from "@/shared/types/express.js";
+import { shipModel } from "./ships_model.ts";
+import { logger } from "@/shared/utils/logger.ts";
 
 export const shipController = {
   getAll: asyncHandler(async (req: Req, res: Res) => {
-    const { page } = req.query;
+    const { page, ownerId } = req.query;
+
+    if (ownerId) logger.info("Requesting ships by ownerId", ownerId);
+
     const ships = await shipServices.getAll({
       page: Number(page) || 1,
+      ownerId,
     });
     return res.status(200).json(ships);
   }),
@@ -21,6 +27,22 @@ export const shipController = {
 
     const ship = await shipServices.getById(id as string);
     return res.status(200).json(ship);
+  }),
+
+  claim: asyncHandler(async (req: Req, res: Res) => {
+    const { id } = req.params;
+    const user = req.user;
+
+    if (id === "") throw new RequestError("ship Id cannot be empty", 400);
+    if (!user || !user.companyId) throw new RequestError("Unauthorized", 403);
+    const emptyData = {};
+
+    const updatedShip = await shipModel.update(id, {
+      ...(emptyData as Ship),
+      ownerId: user.companyId,
+    });
+
+    return res.status(200).json(updatedShip);
   }),
 
   searchByNameOrIMO: asyncHandler(async (req: Req, res: Res) => {

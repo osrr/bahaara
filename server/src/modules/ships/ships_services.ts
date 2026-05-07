@@ -2,13 +2,20 @@ import type { Prisma, Ship } from "@prisma/client";
 import { shipModel } from "./ships_model.ts";
 import { RequestError } from "@/shared/utils/error_handler.ts";
 import { recordExists } from "@/shared/utils/supabase.utils.ts";
+import { logger } from "@/shared/utils/logger.ts";
 
 export const shipServices = {
-  getAll: async ({ page }: { page: number }) => {
+  getAll: async ({ page, ownerId }: { page: number; ownerId?: string }) => {
     const limit = 10;
     const skip = (page - 1) * limit;
 
     const where: Prisma.ShipWhereInput = {};
+
+    if (ownerId) {
+      where.ownerId = ownerId;
+    }
+
+    logger.info("ships where filter:", where);
 
     const { data, total } = await shipModel.findMany({
       where,
@@ -28,9 +35,14 @@ export const shipServices = {
   },
 
   getById: async (id: string) => {
-    const ship = await shipModel.findUnique({ where: { id } });
+    const ship = await shipModel.findUnique({
+      where: { id },
+      include: { company: true },
+    });
 
     if (!ship) throw new RequestError("Ship not found", 404);
+
+    console.log(ship);
 
     return ship;
   },
@@ -44,11 +56,11 @@ export const shipServices = {
   },
 
   create: async (data: Ship) => {
-    const existingShip = await shipModel.findFirst({
-      where: { name: data.name },
-    });
+    // const existingShip = await shipModel.findFirst({
+    //   where: { name: data.name },
+    // });
 
-    if (existingShip) throw new RequestError("Ship already recordExists", 409);
+    // if (existingShip) throw new RequestError("Ship already recordExists", 409);
 
     const ship = await shipModel.create(data);
 

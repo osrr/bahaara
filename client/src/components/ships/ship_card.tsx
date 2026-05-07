@@ -1,12 +1,17 @@
-// components/ShipCard.tsx
 import { useNavigate } from "react-router";
 import { Anchor, Flag, Calendar, Gauge, Zap } from "lucide-react";
-import { cn, getVesselTypeLabel } from "@/lib/utils";
+import {
+  cn,
+  getCountryLabel,
+  getEngineTypeLabel,
+  getVesselTypeLabel,
+} from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
-import type { EngineType, Job, Ship } from "@/types";
+import type { EngineType, Job } from "@/types";
+import type { Ship } from "@shared/types";
 
 interface ShipCardProps {
-  ship: Ship & { e_type?: EngineType; jobs?: Job[] };
+  ship: Ship & { jobs?: Job[] };
 }
 
 const ShipCard = ({ ship }: ShipCardProps) => {
@@ -53,13 +58,13 @@ const ShipCard = ({ ship }: ShipCardProps) => {
         {ship.flag && (
           <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-muted text-muted-foreground border border-border">
             <Flag className="w-3 h-3" />
-            {ship.flag}
+            {getCountryLabel(ship.flag)}
           </span>
         )}
         {ship.year && (
           <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-muted text-muted-foreground border border-border">
             <Calendar className="w-3 h-3" />
-            {new Date(ship.year).getFullYear()}
+            {ship.year}
           </span>
         )}
         {ship.tonnage && (
@@ -71,7 +76,7 @@ const ShipCard = ({ ship }: ShipCardProps) => {
         {ship.e_type && (
           <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-muted text-muted-foreground border border-border">
             <Zap className="w-3 h-3" />
-            {ship.e_type.name}
+            {getEngineTypeLabel(ship.e_type)}
           </span>
         )}
       </div>

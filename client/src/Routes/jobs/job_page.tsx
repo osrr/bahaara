@@ -7,7 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useMe } from "@/hooks/use_auth";
 import { useJobContext } from "@/hooks/use_jobs";
-import { getPositionLabel, getTradingAreaLabel } from "@/lib/utils";
+import {
+  getCountryLabel,
+  getPositionLabel,
+  getTradingAreaLabel,
+  getVesselTypeLabel,
+} from "@/lib/utils";
 import {
   Briefcase,
   Ship,
@@ -170,7 +175,14 @@ const JobPage = () => {
             <h2 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
               Vessel info
             </h2>
-            <ShipDetailsModal ship={context.job.ship!} />
+            {/* <ShipDetailsModal ship={context.job.ship!} /> */}
+            <Button
+              variant={"outline"}
+              size={"xs"}
+              onClick={() => navigate(`/vessels/${context.job.ship.id}`)}
+            >
+              Show details
+            </Button>
           </div>
           <div className="flex items-center gap-3 mb-3">
             <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
@@ -187,14 +199,14 @@ const JobPage = () => {
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Type</span>
               <span className="font-medium">
-                {context.job.ship?.type ?? "—"}
+                {getVesselTypeLabel(context.job.ship?.type) ?? "—"}
               </span>
             </div>
             <hr className="border-border/50" />
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Flag</span>
               <span className="font-medium">
-                {context.job.ship?.flag ?? "—"}
+                {getCountryLabel(context.job.ship?.flag) ?? "—"}
               </span>
             </div>
             <hr className="border-border/50" />

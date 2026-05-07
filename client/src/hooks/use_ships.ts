@@ -1,19 +1,30 @@
-import type { Ship } from "@/types";
 import { useFetch, useMutate } from "./use_query";
 import type { PaginatedResponse } from "@/api";
+import { fetchShips } from "@/api/ships.api";
+import type { Ship, ShipWithCompany } from "@shared/types";
+import { useQuery } from "@tanstack/react-query";
 
 export const useShips = (page: number, filters: any) =>
-  useFetch<PaginatedResponse<Ship>>(["ships", page, filters], "/ships");
+  useQuery<PaginatedResponse<Ship>>({
+    queryKey: ["ships", page, filters],
+    queryFn: () => fetchShips(page, filters),
+    placeholderData: (prevData) => prevData,
+  });
 
 export const useShip = (id: string) =>
-  useFetch<Ship>(["ships", "ship", id], `/ships/${id}`, undefined, {
+  useFetch<ShipWithCompany>(["ship", id], `/ships/${id}`, undefined, {
     enabled: !!id,
   });
+
+export const useClaimShip = (id: string) =>
+  useMutate("put", `/ships/${id}/claim`, [["ships"], ["ship"]]);
 
 export const useCreateShip = () =>
   useMutate<Ship>("post", "/ships", [["ships"]]);
 export const useUpdateShip = (id: string) =>
   useMutate<Ship>("put", `/ships/${id}`, [["ships"], ["ship"]]);
+export const useDeleteShip = (id: string) =>
+  useMutate("delete", `/ships/${id}`, [["ships"]]);
 
 // const useShips = () => {
 //   const [ships, setShips] = useState<Ship[]>([]);

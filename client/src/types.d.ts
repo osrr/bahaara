@@ -215,21 +215,21 @@ export type JobApplicationStatus =
   | "REJECTED"
   | "WITHDRAWN";
 
-export type Ship = {
-  id: string;
-  name: string;
-  imo?: string;
-  type?: string;
-  flag?: string;
-  year?: number;
-  tonnage?: string;
-  engineId?: number;
-  e_type?: EngineType;
-  e_pow?: string;
+// export type Ship = {
+//   id: string;
+//   name: string;
+//   imo?: string;
+//   type?: string;
+//   flag?: string;
+//   year?: number;
+//   tonnage?: string;
+//   engineId?: number;
+//   e_type?: EngineType;
+//   e_pow?: string;
 
-  createdAt: Date;
-  updatedAt?: Date;
-};
+//   createdAt: Date;
+//   updatedAt?: Date;
+// };
 
 export type EngineType = {
   id: number;
@@ -239,6 +239,7 @@ export type EngineType = {
 export type FieldConfig = {
   label: string;
   description?: string;
+  hint?: string;
   type?:
     | "input"
     | "textarea"

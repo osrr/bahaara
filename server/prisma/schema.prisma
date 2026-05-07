@@ -245,6 +245,7 @@ model CompanyProfile {
   year          Int?
 
   jobs          Job[]
+  ships         Ship[]
   applications  JobApplication[]
   user          User      @relation(fields: [userId], references: [id])
 
@@ -324,26 +325,35 @@ enum ApplicationStatus {
 
 model Ship {
   id          String  @id @default(uuid())
+  ownerId     String?  
   imo         String? @unique
   name        String
   type        String?
   flag        String?
-  year        DateTime? 
-  tonnage     String? 
-  engineId    Int?
-  e_type      EngineType? @relation(fields: [engineId], references: [id])
-  e_pow       String?
+  year        Int? 
+  tonnage     Int? 
+
+  // engineId    Int?
+  // e_type      String? @relation(fields: [engineId], references: [id])
+  // Removed engine type model to use a predefined engine types list
+  e_type      String?
+  e_count     Int?        @default(1)
+  e_model     String?
+  e_pow       Int?
   
+  company     CompanyProfile? @relation(fields: [ownerId], references: [id])
   experiences Experience[]
   jobs        Job[]
 
   createdAt     DateTime  @default(now())
   updatedAt     DateTime?  @updatedAt
+
+  @@unique([id, name, imo])
 }
 
-model EngineType {
-  id      Int     @id     @default(autoincrement())
-  name    String
+// model EngineType {
+//   id      Int     @id     @default(autoincrement())
+//   name    String
 
-  ship    Ship[]
-}
+//   ship    Ship[]
+// }

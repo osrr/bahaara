@@ -93,7 +93,9 @@ const CompanyPage = () => {
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
               <DropdownMenuItem
-                onClick={() => navigate(`/company/${me?.user.companyId}/edit`)}
+                onClick={() =>
+                  navigate(`/companies/${me?.user.companyId}/edit`)
+                }
               >
                 <FaPen />
                 Edit

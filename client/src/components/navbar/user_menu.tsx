@@ -11,7 +11,7 @@ import {
 } from "../ui/dropdown-menu";
 import { useAuth, useLogout, useMe } from "@/hooks/use_auth";
 import { useTranslation } from "react-i18next";
-import { FileUser, LogOut, User, UserPen } from "lucide-react";
+import { Briefcase, FileUser, LogOut, Ship, User, UserPen } from "lucide-react";
 import { Button } from "../ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -68,6 +68,23 @@ const UserMenu = ({ userId }: UserMenuProps) => {
             My Jobs
           </DropdownMenuItem>
         </DropdownMenuGroup>
+        {isEmployer && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                onClick={() => navigate(`/jobs/post/${user?.companyId}`)}
+              >
+                <Briefcase />
+                Post Job
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate("/vessels/create")}>
+                <Ship />
+                Add Ship
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+          </>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem
           className="text-destructive focus:text-destructive"

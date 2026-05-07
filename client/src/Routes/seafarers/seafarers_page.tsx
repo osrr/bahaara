@@ -31,7 +31,7 @@ const fieldConfig: Record<keyof filtersFormData, FieldConfig> = {
     label: "Position",
     type: "grouped-multiselect",
     placeholder: "Select position",
-    description: "Based on seafarer application history",
+    hint: "Based on seafarer application history",
     groupedOptions: positionGroups,
   },
   citizenship: {
@@ -50,7 +50,7 @@ const fieldConfig: Record<keyof filtersFormData, FieldConfig> = {
     label: "Vessel Type",
     type: "grouped-multiselect",
     placeholder: "Select vessel types",
-    description: "Based on seafarer's experience",
+    hint: "Based on seafarer's experience",
     groupedOptions: vesselsGroups,
   },
 };

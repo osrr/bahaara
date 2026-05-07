@@ -5,23 +5,28 @@ import CreateShipForm from "./create_ship_form";
 import { ScrollArea } from "../ui/scroll-area";
 import { Check, Ship as ShipIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Ship } from "@/types";
 import { useShips } from "@/hooks/use_ships";
+import type { Ship } from "@shared/types";
+import { Button } from "../ui/button";
+import { useNavigate } from "react-router";
 
 interface ShipLookupProps {
+  ownerId?: string;
   onShipSelected: (shipId: string) => void;
   variant?: "default" | "compact";
 }
 
 const ShipLookup = ({
+  ownerId,
   onShipSelected,
   variant = "default",
 }: ShipLookupProps) => {
+  const navigate = useNavigate();
   const [imo, setImo] = useState("");
   const [shipName, setShipName] = useState("");
   const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
 
-  const { data, isLoading } = useShips(1, {});
+  const { data, isLoading } = useShips(1, { ownerId });
 
   const filtered = (data?.data ?? []).filter((ship: Ship) => {
     const matchesImo = ship.imo?.toString().includes(imo.trim());
@@ -152,7 +157,10 @@ const ShipLookup = ({
             Search from existing vessels or add a new one
           </p>
         </div>
-        <CreateShipForm onCreated={(shipId) => onShipSelected(shipId)} />
+        {/* <CreateShipForm onCreated={(shipId) => onShipSelected(shipId)} /> */}
+        <Button variant={"outline"} onClick={() => navigate("/vessels/create")}>
+          Create Vessel
+        </Button>
       </div>
 
       {selectedShip && (

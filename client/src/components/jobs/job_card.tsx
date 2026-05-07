@@ -9,7 +9,13 @@ import {
   Ship,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { cn, getPositionLabel, getTradingAreaLabel } from "@/lib/utils";
+import {
+  cn,
+  getCountryLabel,
+  getPositionLabel,
+  getTradingAreaLabel,
+  getVesselTypeLabel,
+} from "@/lib/utils";
 import { useNavigate } from "react-router";
 
 interface JobCardProps {
@@ -137,7 +143,7 @@ const JobCard = ({ company, job }: JobCardProps) => {
             <>
               <span className="text-border text-xs">&middot;</span>
               <span className="text-xs text-muted-foreground">
-                {job.ship.type}
+                {getVesselTypeLabel(job.ship.type)}
               </span>
             </>
           )}
@@ -145,7 +151,7 @@ const JobCard = ({ company, job }: JobCardProps) => {
             <>
               <span className="text-border text-xs">&middot;</span>
               <span className="text-xs text-muted-foreground">
-                {job.ship.flag} flag
+                {getCountryLabel(job.ship.flag)} flag
               </span>
             </>
           )}
